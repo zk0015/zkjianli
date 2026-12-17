@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="18" fill="#2c211b"/>
+  <circle cx="52" cy="12" r="11" fill="#cc6a45" opacity="0.92"/>
+  <text x="31" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="0.5" fill="#fffdf9">ZK</text>
+</svg>
