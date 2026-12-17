@@ -54,7 +54,7 @@ function ContactSection({ lang }: { lang: Locale }) {
   ]
 
   return (
-    <section id="contact" className="py-20 sm:py-24">
+    <section id="contact" className="pt-10 pb-20 sm:pt-12 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="printLight relative overflow-hidden rounded-[2.25rem] bg-espresso-900 px-6 py-12 text-ivory-100 shadow-[0_36px_90px_-50px_rgba(45,26,15,0.9)] sm:px-10 sm:py-14 lg:px-14 lg:py-16">

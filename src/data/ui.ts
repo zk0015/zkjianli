@@ -17,6 +17,7 @@ const zh = {
     switchToZh: '中文版',
     switchToEn: '切换到英文版',
     skipToContent: '跳到主要内容',
+    tabsLabel: '简历板块',
   },
   hero: {
     contactMe: '联系我',
@@ -115,6 +116,7 @@ const en: typeof zh = {
     switchToZh: 'Switch to Chinese',
     switchToEn: 'English version',
     skipToContent: 'Skip to main content',
+    tabsLabel: 'Resume sections',
   },
   hero: {
     contactMe: 'Contact me',

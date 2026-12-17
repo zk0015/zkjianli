@@ -19,7 +19,7 @@ function SkillsSection({ lang }: { lang: Locale }) {
   return (
     <section
       id="skills"
-      className="border-y border-ivory-300/70 bg-ivory-50/60 py-20 sm:py-24"
+      className="border-y border-ivory-300/70 bg-ivory-50/60 pt-10 pb-20 sm:pt-12 sm:pb-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>

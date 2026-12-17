@@ -3,7 +3,12 @@ import type { Locale } from '../data/resume'
 import { profile } from '../data/resume'
 import { ui } from '../data/ui'
 
-function SiteFooter({ lang }: { lang: Locale }) {
+interface SiteFooterProps {
+  lang: Locale
+  onBackToTop: () => void
+}
+
+function SiteFooter({ lang, onBackToTop }: SiteFooterProps) {
   const labels = ui[lang].footer
   const year = new Date().getFullYear()
 
@@ -19,6 +24,10 @@ function SiteFooter({ lang }: { lang: Locale }) {
           <span>{labels.builtWith}</span>
           <a
             href="#top"
+            onClick={(event) => {
+              event.preventDefault()
+              onBackToTop()
+            }}
             className="inline-flex items-center gap-1.5 rounded-full font-medium text-espresso-700 transition-colors hover:text-clay-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600"
           >
             <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />

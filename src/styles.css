@@ -161,6 +161,21 @@
   }
 }
 
+/* 标签页面板：非当前板块不显示（用 display:none 同时从无障碍树中移除） */
+.resumeTabPanel[data-active='false'] {
+  display: none;
+}
+
+/* 隐藏标签栏的滚动条，移动端仍可左右滑动查看全部标签 */
+.tabScroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabScroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* 点击邮箱入口后从底部出现的“邮箱已复制”提示 */
 .emailToast {
   transform: translateX(-50%);
@@ -202,6 +217,19 @@
 
   .no-print {
     display: none !important;
+  }
+
+  /* 打印时隐藏标签栏并展开全部面板，保证导出的 PDF 包含完整简历 */
+  [data-resume-tabs] {
+    display: none !important;
+  }
+
+  .resumeTabPanel[data-active='false'] {
+    display: block !important;
+  }
+
+  #resumeTabs {
+    scroll-margin-top: 0;
   }
 
   .reveal,

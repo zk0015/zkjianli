@@ -9,7 +9,7 @@ function AboutSection({ lang }: { lang: Locale }) {
   const section = copy.sections.about
 
   return (
-    <section id="about" className="py-20 sm:py-24">
+    <section id="about" className="pt-10 pb-20 sm:pt-12 sm:pb-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading

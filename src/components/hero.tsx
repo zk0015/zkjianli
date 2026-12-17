@@ -11,9 +11,15 @@ import type { Locale } from '../data/resume'
 import { channels, profile } from '../data/resume'
 import { ui } from '../data/ui'
 import { announceEmailCopied } from '../lib/email'
+import type { ResumeTab } from '../lib/tabs'
 import { GithubIcon } from './github-icon'
 
-function Hero({ lang }: { lang: Locale }) {
+interface HeroProps {
+  lang: Locale
+  onSelectTab: (tab: ResumeTab) => void
+}
+
+function Hero({ lang, onSelectTab }: HeroProps) {
   const labels = ui[lang].hero
   const contactLabels = ui[lang].contact
   const avatarSrc = profile.avatar
@@ -31,7 +37,7 @@ function Hero({ lang }: { lang: Locale }) {
         <div className="absolute inset-0 bg-[radial-gradient(rgba(120,85,60,0.09)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pb-28 lg:pt-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-14 pb-12 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pt-20 lg:pb-16">
         <div className="heroRise">
           <p className="flex items-center gap-3 text-sm font-medium tracking-wide text-clay-700">
             <span aria-hidden="true" className="h-px w-8 bg-clay-500" />
@@ -51,7 +57,14 @@ function Hero({ lang }: { lang: Locale }) {
           </p>
 
           <div className="no-print mt-8 flex flex-wrap items-center gap-3">
-            <a href="#contact" className="btnPrimary">
+            <a
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault()
+                onSelectTab('contact')
+              }}
+              className="btnPrimary"
+            >
               {labels.contactMe}
               <ArrowDown aria-hidden="true" className="h-4 w-4" />
             </a>

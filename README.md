@@ -30,6 +30,13 @@
   - `vite.config.ts` 中的 `basePath`
   - `src/router.tsx` 中的 `basePath`
 
+## 标签式导航
+
+- 首屏下方是一排「关于我 / 经历 / 项目 / 技能 / 联系」标签，点击或使用方向键、Home / End 切换板块，同一时间只显示一个面板；顶部导航和首屏「联系我」按钮也会切换对应标签。
+- 当前标签会写入地址栏（如 `#projects`），刷新或分享链接时会直接打开对应板块；切换中英文时会保留当前标签。
+- 无 JavaScript 或打印 / 导出 PDF 时会自动隐藏标签栏并展开全部板块，保证内容完整可读。
+- 标签页逻辑位于 `src/components/resume-tabs.tsx`，标签顺序和类型在 `src/lib/tabs.ts`。
+
 ## 本地开发
 
 ```bash
@@ -65,11 +72,14 @@ npm run format  # Prettier 格式化 + ESLint 自动修复
 
 ```text
 src/
-  components/        页面区块组件（导航、Hero、关于、经历、项目、技能、联系、页脚、404）
+  components/        页面组件（导航、Hero、标签页容器、关于、经历、项目、技能、联系、邮箱提示、页脚、404）
   data/
     resume.ts        简历内容（中英双语）——主要修改这里
     ui.ts            页面固定文案（中英双语）
-  lib/head.ts        各语言页面的 title、description、canonical、hreflang
+  lib/
+    head.ts          各语言页面的 title、description、canonical、hreflang
+    tabs.ts          标签页的顺序与类型
+    email.ts         邮件入口的复制邮箱逻辑
   routes/
     __root.tsx       全局 HTML 外壳、字体、样式
     index.tsx        中文首页 /
