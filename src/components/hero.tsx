@@ -10,6 +10,7 @@ import {
 import type { Locale } from '../data/resume'
 import { channels, profile } from '../data/resume'
 import { ui } from '../data/ui'
+import { announceEmailCopied } from '../lib/email'
 import { GithubIcon } from './github-icon'
 
 function Hero({ lang }: { lang: Locale }) {
@@ -78,6 +79,7 @@ function Hero({ lang }: { lang: Locale }) {
               </a>
               <a
                 href={`mailto:${channels.email}`}
+                onClick={() => void announceEmailCopied(channels.email)}
                 aria-label={contactLabels.emailLabel}
                 className="iconButton"
               >
@@ -173,6 +175,7 @@ function Hero({ lang }: { lang: Locale }) {
                 <li>
                   <a
                     href={`mailto:${channels.email}`}
+                    onClick={() => void announceEmailCopied(channels.email)}
                     className="group flex items-center gap-2.5 rounded-lg transition-colors hover:text-clay-700"
                   >
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ivory-200 text-clay-700">

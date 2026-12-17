@@ -9,6 +9,7 @@ import type { ComponentType, SVGProps } from 'react'
 import type { Locale } from '../data/resume'
 import { channels, profile } from '../data/resume'
 import { ui } from '../data/ui'
+import { announceEmailCopied } from '../lib/email'
 import { GithubIcon } from './github-icon'
 import { Reveal } from './reveal'
 
@@ -90,6 +91,7 @@ function ContactSection({ lang }: { lang: Locale }) {
                 <div className="no-print mt-7 flex flex-wrap items-center gap-3">
                   <a
                     href={`mailto:${channels.email}`}
+                    onClick={() => void announceEmailCopied(channels.email)}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-clay-400 px-6 py-3 text-sm font-semibold text-espresso-950 shadow-[0_14px_30px_-14px_rgba(204,106,69,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-clay-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-50"
                   >
                     <Mail aria-hidden="true" className="h-4 w-4" />
@@ -148,6 +150,11 @@ function ContactSection({ lang }: { lang: Locale }) {
                             {...(item.external
                               ? { target: '_blank', rel: 'noreferrer' }
                               : {})}
+                            onClick={
+                              item.href.startsWith('mailto:')
+                                ? () => void announceEmailCopied(channels.email)
+                                : undefined
+                            }
                             className="group flex items-center gap-3.5 rounded-xl py-3.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-200"
                           >
                             {content}

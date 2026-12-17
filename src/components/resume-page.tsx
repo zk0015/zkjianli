@@ -2,6 +2,7 @@ import type { Locale } from '../data/resume'
 import { ui } from '../data/ui'
 import { AboutSection } from './about-section'
 import { ContactSection } from './contact-section'
+import { EmailToast } from './email-toast'
 import { ExperienceSection } from './experience-section'
 import { Hero } from './hero'
 import { ProjectsSection } from './projects-section'
@@ -28,6 +29,7 @@ function ResumePage({ lang }: { lang: Locale }) {
         <ContactSection lang={lang} />
       </main>
       <SiteFooter lang={lang} />
+      <EmailToast lang={lang} />
     </div>
   )
 }

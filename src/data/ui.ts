@@ -75,6 +75,14 @@ const zh = {
     wechatLabel: '微信',
     locationLabel: '所在地',
   },
+  emailToast: {
+    copiedTitle: '邮箱地址已复制',
+    copiedDetail:
+      '如果邮件应用没有自动打开，把下面的地址粘贴到你的邮箱里即可发送。',
+    failedTitle: '请手动复制邮箱地址',
+    failedDetail: '当前浏览器不允许自动复制，请选中下面的邮箱地址复制。',
+    close: '关闭提示',
+  },
   footer: {
     rights: '保留所有权利。',
     builtWith: '使用 React 与 TanStack Start 构建',
@@ -167,6 +175,15 @@ const en: typeof zh = {
     githubLabel: 'GitHub',
     wechatLabel: 'WeChat',
     locationLabel: 'Location',
+  },
+  emailToast: {
+    copiedTitle: 'Email address copied',
+    copiedDetail:
+      "If your mail app didn't open, paste the address below into your inbox and send.",
+    failedTitle: 'Please copy the email address manually',
+    failedDetail:
+      "Your browser didn't allow automatic copying. Select the address below to copy it.",
+    close: 'Dismiss',
   },
   footer: {
     rights: 'All rights reserved.',
