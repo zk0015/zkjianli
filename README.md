@@ -11,15 +11,15 @@
 
 只需要编辑 `src/data/resume.ts`（所有文案同时包含 `zh` 和 `en` 两种语言），页面组件不用动：
 
-| 导出项 | 作用 |
-| --- | --- |
-| `profile` | 姓名、职位、首屏标题、简介、所在地、求职状态、头像、数据亮点 |
-| `channels` | 邮箱、GitHub、微信号 |
-| `about` | 关于我段落与快速信息卡 |
-| `experiences` | 工作经历（按时间倒序） |
-| `education` | 教育背景 |
-| `projects` | 项目 / 作品卡片，填写 `link` 后自动显示跳转链接 |
-| `skillGroups` | 技能分类与标签 |
+| 导出项        | 作用                                                         |
+| ------------- | ------------------------------------------------------------ |
+| `profile`     | 姓名、职位、首屏标题、简介、所在地、求职状态、头像、数据亮点 |
+| `channels`    | 邮箱、GitHub、微信号                                         |
+| `about`       | 关于我段落与快速信息卡                                       |
+| `experiences` | 工作经历（按时间倒序）                                       |
+| `education`   | 教育背景                                                     |
+| `projects`    | 项目 / 作品卡片，填写 `link` 后自动显示跳转链接              |
+| `skillGroups` | 技能分类与标签                                               |
 
 其他说明：
 
@@ -55,7 +55,7 @@ npm run format  # Prettier 格式化 + ESLint 自动修复
 部署流程中的两个静态化要点：
 
 1. `vite.config.ts` 开启了 `prerender`，构建时把 `/`（中文）与 `/en`（英文）预渲染成 `dist/client/index.html` 和 `dist/client/en/index.html`。
-2. 工作流会把 `index.html` 复制为 `404.html`，访问未知路径时会显示站内的 404 页面（`src/components/not-found.tsx`）。
+2. `public/404.html` 是不依赖脚本的独立静态 404 页面，访问未知路径时由 GitHub Pages 直接返回，包含中英文提示和返回首页的链接。站内客户端路由的 404 由 `src/components/not-found.tsx` 渲染。
 
 ## 导出 PDF
 
@@ -76,6 +76,6 @@ src/
     en.tsx           英文页 /en
   router.tsx         路由实例与 basepath
   styles.css         Tailwind 主题（颜色、字体）、组件样式、动效与打印样式
-public/              favicon.svg、.nojekyll 等静态文件
+public/              favicon.svg、404.html、.nojekyll 等静态文件
 .github/workflows/   GitHub Pages 自动部署工作流
 ```
