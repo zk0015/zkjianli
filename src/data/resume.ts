@@ -22,9 +22,9 @@ export const siteConfig = {
 }
 
 export const profile = {
-  name: { zh: '张可', en: 'Zhang Ke' },
+  name: { zh: '张锟', en: 'Zhang Kun' },
   initials: 'ZK',
-  role: { zh: '高级前端工程师', en: 'Senior Frontend Engineer' },
+  role: { zh: 'AI工程师', en: 'AI Engineer' },
   greeting: { zh: '你好，我是', en: "Hello, I'm" },
   headline: {
     zh: '把复杂的想法，做成清晰、好用的产品。',
@@ -34,7 +34,7 @@ export const profile = {
     zh: '6 年前端开发经验，专注于 React 生态与企业级中后台产品。擅长从零搭建组件体系、优化页面性能，并与设计、产品紧密协作，让每个细节都服务于真实的使用场景。',
     en: 'Frontend engineer with 6 years of experience building React products and enterprise dashboards. I enjoy crafting component systems from scratch, tuning web performance, and working closely with designers and PMs so every detail serves a real use case.',
   },
-  location: { zh: '中国 · 杭州', en: 'Hangzhou, China' },
+  location: { zh: '中国 · 泉州', en: 'Quanzhou, China' },
   availability: { zh: '开放新的工作机会', en: 'Open to new opportunities' },
   /** 可选头像：把图片放进 public 目录（例如 public/avatar.jpg），这里填 'avatar.jpg'；留空时显示姓名首字母 */
   avatar: '',
@@ -66,7 +66,7 @@ export const about = {
   facts: [
     {
       label: { zh: '所在地', en: 'Location' },
-      value: { zh: '中国 · 杭州', en: 'Hangzhou, China' },
+      value: { zh: '中国 · 泉州', en: 'Quanzhou, China' },
     },
     {
       label: { zh: '工作年限', en: 'Experience' },
@@ -74,10 +74,7 @@ export const about = {
     },
     {
       label: { zh: '语言', en: 'Languages' },
-      value: {
-        zh: '中文（母语）、英语（工作沟通）',
-        en: 'Chinese (native), English (professional)',
-      },
+      value: { zh: '中文（母语）', en: 'Chinese (native)' },
     },
     {
       label: { zh: '当前状态', en: 'Status' },
@@ -186,15 +183,16 @@ export interface EducationItem {
 export const education: EducationItem[] = [
   {
     school: {
-      zh: '浙江工业大学（示例）',
-      en: 'Zhejiang University of Technology (Sample)',
+      zh: '泉州职业技术大学',
+      en: 'Quanzhou Vocational and Technical University',
     },
-    degree: { zh: '计算机科学与技术 · 本科', en: 'B.Eng. in Computer Science' },
-    period: { zh: '2014.09 — 2018.06', en: 'Sep 2014 — Jun 2018' },
-    detail: {
-      zh: '主修数据结构、操作系统与 Web 开发；曾任校技术社团负责人，组织过多场前端分享。',
-      en: 'Coursework in data structures, operating systems, and web development; led the campus tech club and organized frontend workshops.',
+    degree: {
+      zh: '工业机器人 · 专科',
+      en: 'Industrial Robotics · Associate Degree',
     },
+    period: { zh: '2017.09 — 2019.06', en: 'Sep 2017 — Jun 2019' },
+    // 暂无真实描述，留空时页面不显示该段（原来的示例描述已移除）
+    detail: { zh: '', en: '' },
   },
 ]
 

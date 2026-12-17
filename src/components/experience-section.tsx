@@ -124,9 +124,11 @@ function ExperienceSection({ lang }: { lang: Locale }) {
                   <p className="mt-1 text-sm font-medium text-espresso-700">
                     {item.degree[lang]}
                   </p>
-                  <p className="mt-3 text-[0.95rem] leading-7 text-espresso-600">
-                    {item.detail[lang]}
-                  </p>
+                  {item.detail[lang] ? (
+                    <p className="mt-3 text-[0.95rem] leading-7 text-espresso-600">
+                      {item.detail[lang]}
+                    </p>
+                  ) : null}
                 </div>
               </article>
             </Reveal>

@@ -96,7 +96,7 @@ const zh = {
   meta: {
     titleSuffix: '个人简历',
     description:
-      '张可的个人简历网站：6 年前端开发经验，专注 React 生态、企业级中后台产品与组件体系建设。查看工作经历、项目、技能与联系方式。',
+      '张锟的个人简历网站：AI工程师。查看工作经历、教育背景、项目、技能与联系方式。',
     ogLocale: 'zh_CN',
   },
 }
@@ -198,7 +198,7 @@ const en: typeof zh = {
   meta: {
     titleSuffix: 'Resume',
     description:
-      "Zhang Ke's personal resume: frontend engineer with 6 years of experience in React, enterprise products, and design systems. Explore experience, projects, skills, and contact details.",
+      "Zhang Kun's personal resume: AI Engineer. Explore experience, education, projects, skills, and contact details.",
     ogLocale: 'en_US',
   },
 }
