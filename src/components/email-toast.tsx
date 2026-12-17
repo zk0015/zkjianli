@@ -5,15 +5,19 @@ import { ui } from '../data/ui'
 import { emailCopiedEvent } from '../lib/email'
 import type { EmailCopiedDetail } from '../lib/email'
 
+type ToastState = EmailCopiedDetail & { key: number }
+
 function EmailToast({ lang }: { lang: Locale }) {
   const labels = ui[lang].emailToast
-  const [toast, setToast] = useState<EmailCopiedDetail | null>(null)
+  const [toast, setToast] = useState<ToastState | null>(null)
   const timerRef = useRef<number | undefined>(undefined)
+  const keyRef = useRef(0)
 
   useEffect(() => {
     function handleCopied(event: Event) {
       const detail = (event as CustomEvent<EmailCopiedDetail>).detail
-      setToast(detail)
+      keyRef.current += 1
+      setToast({ ...detail, key: keyRef.current })
       window.clearTimeout(timerRef.current)
       timerRef.current = window.setTimeout(() => setToast(null), 5200)
     }
@@ -29,9 +33,10 @@ function EmailToast({ lang }: { lang: Locale }) {
 
   return (
     <div
+      key={toast.key}
       role="status"
       aria-live="polite"
-      className="emailToast no-print fixed bottom-5 left-1/2 z-[70] w-[min(92vw,26rem)] rounded-2xl border border-ivory-300 bg-espresso-900 px-4 py-3.5 text-ivory-50 shadow-[0_24px_60px_-20px_rgba(34,24,18,0.7)]"
+      className="emailToast no-print fixed bottom-5 left-1/2 z-[70] w-[min(92vw,26rem)] overflow-hidden rounded-2xl border border-ivory-300 bg-espresso-900 px-4 py-3.5 text-ivory-50 shadow-[0_24px_60px_-20px_rgba(34,24,18,0.7)]"
     >
       <div className="flex items-start gap-3">
         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-clay-400 text-espresso-950">
@@ -61,6 +66,7 @@ function EmailToast({ lang }: { lang: Locale }) {
           <X aria-hidden="true" className="h-4 w-4" />
         </button>
       </div>
+      <span aria-hidden="true" className="emailToastProgress" />
     </div>
   )
 }

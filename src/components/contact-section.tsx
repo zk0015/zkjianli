@@ -62,8 +62,8 @@ function ContactSection({ lang }: { lang: Locale }) {
               aria-hidden="true"
               className="no-print pointer-events-none absolute inset-0"
             >
-              <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-clay-500/30 blur-3xl" />
-              <div className="absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-clay-400/15 blur-3xl" />
+              <div className="driftA absolute -right-24 -top-24 h-80 w-80 rounded-full bg-clay-500/30 blur-3xl" />
+              <div className="driftB absolute -bottom-28 -left-20 h-80 w-80 rounded-full bg-clay-400/15 blur-3xl" />
               <span className="absolute bottom-0 right-4 hidden select-none font-serif text-[12rem] font-semibold leading-none text-white/[0.045] lg:block">
                 {profile.initials}
               </span>
@@ -92,17 +92,23 @@ function ContactSection({ lang }: { lang: Locale }) {
                   <a
                     href={`mailto:${channels.email}`}
                     onClick={() => void announceEmailCopied(channels.email)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-clay-400 px-6 py-3 text-sm font-semibold text-espresso-950 shadow-[0_14px_30px_-14px_rgba(204,106,69,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-clay-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-50"
+                    className="pressable group inline-flex items-center justify-center gap-2 rounded-full bg-clay-400 px-6 py-3 text-sm font-semibold text-espresso-950 shadow-[0_14px_30px_-14px_rgba(204,106,69,0.9)] transition duration-300 hover:-translate-y-0.5 hover:bg-clay-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-50"
                   >
-                    <Mail aria-hidden="true" className="h-4 w-4" />
+                    <Mail
+                      aria-hidden="true"
+                      className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5"
+                    />
                     {labels.emailAction}
                   </a>
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-ivory-50 transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-50"
+                    className="pressable group inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-ivory-50 transition duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory-50"
                   >
-                    <Printer aria-hidden="true" className="h-4 w-4" />
+                    <Printer
+                      aria-hidden="true"
+                      className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5"
+                    />
                     {copy.hero.savePdf}
                   </button>
                 </div>
@@ -117,7 +123,7 @@ function ContactSection({ lang }: { lang: Locale }) {
                     const Icon = item.icon
                     const content = (
                       <>
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-clay-200">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-clay-200 transition-colors duration-300 group-hover:bg-white/15">
                           <Icon aria-hidden="true" className="h-4.5 w-4.5" />
                         </span>
                         <span className="min-w-0 flex-1">

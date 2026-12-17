@@ -95,12 +95,18 @@ function SiteHeader({ lang, activeTab, onSelectTab, onHome }: SiteHeaderProps) {
         </div>
       </div>
 
-      {menuOpen ? (
-        <nav
-          id="mobileNav"
-          aria-label={labels.primary}
-          className="border-t border-ivory-300/70 bg-ivory-50 md:hidden"
-        >
+      <nav
+        id="mobileNav"
+        aria-label={labels.primary}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+        className={`grid overflow-hidden bg-ivory-50 motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 motion-safe:ease-out md:hidden ${
+          menuOpen
+            ? 'grid-rows-[1fr] border-t border-ivory-300/70 opacity-100'
+            : 'grid-rows-[0fr] border-t-0 opacity-0'
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
           <ul className="mx-auto grid max-w-6xl gap-1 px-5 py-4 sm:px-8">
             {resumeTabs.map((tab) => {
               const isActive = tab === activeTab
@@ -126,8 +132,8 @@ function SiteHeader({ lang, activeTab, onSelectTab, onHome }: SiteHeaderProps) {
               )
             })}
           </ul>
-        </nav>
-      ) : null}
+        </div>
+      </nav>
     </header>
   )
 }

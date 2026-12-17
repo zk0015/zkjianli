@@ -32,13 +32,13 @@ function Hero({ lang, onSelectTab }: HeroProps) {
         aria-hidden="true"
         className="no-print pointer-events-none absolute inset-0 -z-10"
       >
-        <div className="absolute -right-28 -top-28 h-[28rem] w-[28rem] rounded-full bg-clay-200/55 blur-3xl" />
-        <div className="absolute -left-32 top-1/2 h-96 w-96 rounded-full bg-[#ecd9b8]/60 blur-3xl" />
+        <div className="driftA absolute -right-28 -top-28 h-[28rem] w-[28rem] rounded-full bg-clay-200/55 blur-3xl" />
+        <div className="driftB absolute -left-32 top-1/2 h-96 w-96 rounded-full bg-[#ecd9b8]/60 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(rgba(120,85,60,0.09)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
       </div>
 
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-14 pb-12 sm:px-8 sm:pt-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pt-20 lg:pb-16">
-        <div className="heroRise">
+        <div className="heroStagger">
           <p className="flex items-center gap-3 text-sm font-medium tracking-wide text-clay-700">
             <span aria-hidden="true" className="h-px w-8 bg-clay-500" />
             {profile.greeting[lang]}
@@ -63,17 +63,23 @@ function Hero({ lang, onSelectTab }: HeroProps) {
                 event.preventDefault()
                 onSelectTab('contact')
               }}
-              className="btnPrimary"
+              className="btnPrimary group"
             >
               {labels.contactMe}
-              <ArrowDown aria-hidden="true" className="h-4 w-4" />
+              <ArrowDown
+                aria-hidden="true"
+                className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5"
+              />
             </a>
             <button
               type="button"
               onClick={() => window.print()}
-              className="btnSecondary"
+              className="btnSecondary group"
             >
-              <Printer aria-hidden="true" className="h-4 w-4" />
+              <Printer
+                aria-hidden="true"
+                className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5"
+              />
               {labels.savePdf}
             </button>
             <div
