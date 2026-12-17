@@ -46,10 +46,10 @@ export const profile = {
 }
 
 export const channels = {
-  email: 'hello@example.com',
+  email: '839919098@qq.com',
   github: 'https://github.com/zk0015',
   githubLabel: 'zk0015',
-  wechat: 'your-wechat-id',
+  wechat: 'xjmlovexb',
 }
 
 export const about = {
