@@ -1,7 +1,10 @@
-export const emailCopiedEvent = 'resume:email-copied'
+export const emailCopiedEvent = 'resume:copied'
 
-export interface EmailCopiedDetail {
-  email: string
+export type CopyKind = 'email' | 'wechat'
+
+export interface CopyToastDetail {
+  kind: CopyKind
+  value: string
   copied: boolean
 }
 
@@ -18,7 +21,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
     textarea.value = text
     textarea.setAttribute('readonly', '')
     textarea.style.position = 'fixed'
-    textarea.style.top = '0'
+    textarea.style.top = '-9999px'
     textarea.style.left = '-9999px'
     document.body.appendChild(textarea)
     textarea.select()
@@ -31,16 +34,24 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
+async function announceCopied(kind: CopyKind, value: string): Promise<void> {
+  const copied = await copyToClipboard(value)
+  window.dispatchEvent(
+    new CustomEvent<CopyToastDetail>(emailCopiedEvent, {
+      detail: { kind, value, copied },
+    }),
+  )
+}
+
 /**
  * 邮件入口的统一点击行为：保留 mailto 链接的默认动作（设备配置了邮件应用时会自动调起），
  * 同时复制邮箱地址并广播结果，由 EmailToast 给出可见反馈。
- * 这样在未配置邮件应用、或内置浏览器拦截 mailto 的情况下，用户也能直接粘贴邮箱地址发送。
  */
-export async function announceEmailCopied(email: string): Promise<void> {
-  const copied = await copyToClipboard(email)
-  window.dispatchEvent(
-    new CustomEvent<EmailCopiedDetail>(emailCopiedEvent, {
-      detail: { email, copied },
-    }),
-  )
+export function announceEmailCopied(email: string): Promise<void> {
+  return announceCopied('email', email)
+}
+
+/** 复制微信号并广播结果，由 EmailToast 给出可见反馈 */
+export function announceWechatCopied(wechat: string): Promise<void> {
+  return announceCopied('wechat', wechat)
 }

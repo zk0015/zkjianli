@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Mail, X } from 'lucide-react'
+import { Check, Mail, MessageCircle, X } from 'lucide-react'
 import type { Locale } from '../data/resume'
 import { ui } from '../data/ui'
 import { emailCopiedEvent } from '../lib/email'
-import type { EmailCopiedDetail } from '../lib/email'
+import type { CopyToastDetail } from '../lib/email'
 
-type ToastState = EmailCopiedDetail & { key: number }
+type ToastState = CopyToastDetail & { key: number }
 
 function EmailToast({ lang }: { lang: Locale }) {
   const labels = ui[lang].emailToast
@@ -15,7 +15,7 @@ function EmailToast({ lang }: { lang: Locale }) {
 
   useEffect(() => {
     function handleCopied(event: Event) {
-      const detail = (event as CustomEvent<EmailCopiedDetail>).detail
+      const detail = (event as CustomEvent<CopyToastDetail>).detail
       keyRef.current += 1
       setToast({ ...detail, key: keyRef.current })
       window.clearTimeout(timerRef.current)
@@ -31,42 +31,52 @@ function EmailToast({ lang }: { lang: Locale }) {
 
   if (!toast) return null
 
+  const isWechat = toast.kind === 'wechat'
+  const title = isWechat
+    ? toast.copied
+      ? labels.wechatCopiedTitle
+      : labels.wechatFailedTitle
+    : toast.copied
+      ? labels.copiedTitle
+      : labels.failedTitle
+  const detail = isWechat
+    ? toast.copied
+      ? labels.wechatCopiedDetail
+      : labels.wechatFailedDetail
+    : toast.copied
+      ? labels.copiedDetail
+      : labels.failedDetail
+
   return (
     <div
       key={toast.key}
       role="status"
       aria-live="polite"
-      className="emailToast no-print fixed bottom-5 left-1/2 z-[70] w-[min(92vw,26rem)] overflow-hidden rounded-2xl border border-ivory-300 bg-espresso-900 px-4 py-3.5 text-ivory-50 shadow-[0_24px_60px_-20px_rgba(34,24,18,0.7)]"
+      className="copy-toast no-print"
     >
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-clay-400 text-espresso-950">
-          {toast.copied ? (
-            <Check aria-hidden="true" className="h-4 w-4" />
-          ) : (
-            <Mail aria-hidden="true" className="h-4 w-4" />
-          )}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-ivory-50">
-            {toast.copied ? labels.copiedTitle : labels.failedTitle}
-          </p>
-          <p className="mt-0.5 text-xs leading-5 text-ivory-100/75">
-            {toast.copied ? labels.copiedDetail : labels.failedDetail}
-          </p>
-          <p className="mt-1.5 rounded-lg bg-white/10 px-2 py-1 font-mono text-xs break-all text-clay-200 select-all">
-            {toast.email}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setToast(null)}
-          aria-label={labels.close}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ivory-100/60 transition-colors hover:bg-white/10 hover:text-ivory-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-200"
-        >
-          <X aria-hidden="true" className="h-4 w-4" />
-        </button>
+      <span className="copy-toast-icon" aria-hidden="true">
+        {toast.copied ? (
+          <Check className="icon" />
+        ) : isWechat ? (
+          <MessageCircle className="icon" />
+        ) : (
+          <Mail className="icon" />
+        )}
+      </span>
+      <div className="copy-toast-body">
+        <p className="copy-toast-title">{title}</p>
+        <p className="copy-toast-detail">{detail}</p>
+        <p className="copy-toast-value">{toast.value}</p>
       </div>
-      <span aria-hidden="true" className="emailToastProgress" />
+      <button
+        type="button"
+        onClick={() => setToast(null)}
+        aria-label={labels.close}
+        className="copy-toast-close"
+      >
+        <X className="icon" />
+      </button>
+      <span aria-hidden="true" className="copy-toast-progress" />
     </div>
   )
 }

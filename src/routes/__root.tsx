@@ -53,7 +53,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
         <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}.resumeTabPanel[data-active="false"]{display:block!important}[data-resume-tabs]{display:none!important}`}</style>
+          <style>{`.panel[hidden]{display:block!important}`}</style>
         </noscript>
       </head>
       <body>

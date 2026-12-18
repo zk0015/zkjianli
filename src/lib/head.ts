@@ -1,6 +1,7 @@
 import type { Locale } from '../data/resume'
 import { profile, siteConfig } from '../data/resume'
 import { ui } from '../data/ui'
+import type { WritingPost } from './writing'
 
 /** 生成中英文页面各自的 title、description、canonical、hreflang 等 head 信息 */
 export function createResumeHead(lang: Locale) {
@@ -17,7 +18,7 @@ export function createResumeHead(lang: Locale) {
       { title },
       { name: 'description', content: description },
       { name: 'author', content: profile.name[lang] },
-      { name: 'theme-color', content: '#faf4ea' },
+      { name: 'theme-color', content: '#f4efe3' },
       { property: 'og:type', content: 'profile' },
       {
         property: 'og:site_name',
@@ -45,5 +46,73 @@ export function createResumeHead(lang: Locale) {
         href: `${siteConfig.siteUrl}/`,
       },
     ],
+  }
+}
+
+export function createWritingArchiveHead() {
+  const writing = ui.zh.writing
+  const pageUrl = `${siteConfig.siteUrl}/writing/`
+  const title = `${writing.archiveTitle} · ${writing.pageTitleSuffix}｜${profile.name.zh}`
+  const description = writing.pageDescription
+
+  return {
+    meta: [
+      { title },
+      { name: 'description', content: description },
+      { name: 'author', content: profile.name.zh },
+      { name: 'theme-color', content: '#f4efe3' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: `${profile.name.zh} · ${profile.role.zh}` },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: pageUrl },
+      { property: 'og:locale', content: 'zh_CN' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+    ],
+    links: [{ rel: 'canonical', href: pageUrl }],
+  }
+}
+
+export function createWritingPostHead(post: WritingPost | undefined) {
+  const writing = ui.zh.writing
+  const siteName = `${profile.name.zh} · ${profile.role.zh}`
+  const title = post
+    ? `${post.title} · ${profile.name.zh}`
+    : `${writing.archiveTitle} · ${profile.name.zh}`
+  const description = post?.summary || writing.pageDescription
+  const pageUrl = post
+    ? `${siteConfig.siteUrl}/writing/${post.slug}/`
+    : `${siteConfig.siteUrl}/writing/`
+
+  const articleMeta = post
+    ? [
+        { property: 'article:published_time', content: post.date },
+        ...post.tags.map((tag) => ({
+          property: 'article:tag',
+          content: tag,
+        })),
+      ]
+    : []
+
+  return {
+    meta: [
+      { title },
+      { name: 'description', content: description },
+      { name: 'author', content: profile.name.zh },
+      { name: 'theme-color', content: '#f4efe3' },
+      { property: 'og:type', content: post ? 'article' : 'website' },
+      { property: 'og:site_name', content: siteName },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:url', content: pageUrl },
+      { property: 'og:locale', content: 'zh_CN' },
+      ...articleMeta,
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+    ],
+    links: [{ rel: 'canonical', href: pageUrl }],
   }
 }

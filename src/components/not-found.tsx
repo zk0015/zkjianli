@@ -1,4 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
+import { ArrowRight } from 'lucide-react'
 import type { Locale } from '../data/resume'
 import { ui } from '../data/ui'
 
@@ -11,22 +12,19 @@ function NotFound() {
   const labels = ui[lang].notFound
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-5 py-24">
-      <div className="max-w-md text-center">
-        <p
-          aria-hidden="true"
-          className="font-serif text-7xl font-semibold tracking-wide text-clay-300 sm:text-8xl"
-        >
+    <main className="not-found-page">
+      <div className="not-found-card">
+        <span className="not-found-sticker" aria-hidden="true">
+          Lost!
+        </span>
+        <p className="not-found-code" aria-hidden="true">
           404
         </p>
-        <h1 className="mt-5 font-serif text-3xl font-semibold text-espresso-950">
-          {labels.title}
-        </h1>
-        <p className="mt-3 text-base leading-7 text-espresso-600">
-          {labels.description}
-        </p>
-        <Link to={lang === 'en' ? '/en' : '/'} className="btnPrimary mt-8">
+        <h1>{labels.title}</h1>
+        <p>{labels.description}</p>
+        <Link to={lang === 'en' ? '/en' : '/'} className="btn btn-black">
           {labels.backHome}
+          <ArrowRight className="icon icon-arrow-right" />
         </Link>
       </div>
     </main>

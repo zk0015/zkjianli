@@ -31,15 +31,20 @@ export const profile = {
     en: 'Turning complex ideas into clear, useful products.',
   },
   summary: {
-    zh: '6 年前端开发经验，专注于 React 生态与企业级中后台产品。擅长从零搭建组件体系、优化页面性能，并与设计、产品紧密协作，让每个细节都服务于真实的使用场景。',
-    en: 'Frontend engineer with 6 years of experience building React products and enterprise dashboards. I enjoy crafting component systems from scratch, tuning web performance, and working closely with designers and PMs so every detail serves a real use case.',
+    zh: '7 年工作经验，目前专注于 AI 工作流、前端 AI 的部署操作与环境维护，包括但不限于 AI 短剧、AI 电商、AI 软件应用与开发。',
+    en: '7 years of work experience, currently focused on AI workflows, frontend AI deployment and environment maintenance — including AI short dramas, AI e-commerce, and AI software application development.',
+  },
+  /** 「关于我」与概览 03 使用的短简介 */
+  shortBio: {
+    zh: 'AI 工程师，7 年工作经验，目前专注于 AI 工作流、前端 AI 的部署与环境维护，也在探索 AI 短剧、AI 电商与 AI 软件应用。在这里记录我的思考与实践，欢迎交流。',
+    en: 'AI engineer with seven years of work experience, currently focused on AI workflows, frontend AI deployment, and environment maintenance — and exploring AI short dramas, AI e-commerce, and AI software applications. I write here about what I learn and build.',
   },
   location: { zh: '中国 · 泉州', en: 'Quanzhou, China' },
   availability: { zh: '开放新的工作机会', en: 'Open to new opportunities' },
   /** 可选头像：把图片放进 public 目录（例如 public/avatar.jpg），这里填 'avatar.jpg'；留空时显示姓名首字母 */
   avatar: '',
   stats: [
-    { value: '6+', label: { zh: '年前端经验', en: 'Years of experience' } },
+    { value: '7+', label: { zh: '年工作经验', en: 'Years of experience' } },
     { value: '20+', label: { zh: '交付项目', en: 'Projects delivered' } },
     { value: '3', label: { zh: '个行业领域', en: 'Industries served' } },
   ],
@@ -55,8 +60,8 @@ export const channels = {
 export const about = {
   paragraphs: [
     {
-      zh: '我是一名有 6 年经验的前端工程师，目前专注于 React 技术栈下的企业级产品研发。过去几年里，我参与并主导过数据看板、客户服务工作台、内容管理平台等多个从 0 到 1 的项目。',
-      en: "I'm a frontend engineer with six years of experience, currently focused on building enterprise products with React. Over the years I've helped ship data dashboards, customer-support workspaces, and content platforms from scratch.",
+      zh: '我是一名有 7 年工作经验的技术从业者，目前专注于 AI 工作流、前端 AI 的部署操作与环境维护，以及 AI 短剧、AI 电商、AI 软件应用与开发。',
+      en: "I'm a developer with seven years of work experience, currently focused on AI workflows, frontend AI deployment and environment maintenance, as well as AI short dramas, AI e-commerce, and AI software application development.",
     },
     {
       zh: '比起单纯地完成需求，我更在意一件事：用户是否真的用得顺手。因此我习惯在动手前先理解业务目标，在实现时兼顾可维护性与体验细节，也乐于把经验沉淀成组件、规范和文档，帮助团队一起成长。',
@@ -70,7 +75,7 @@ export const about = {
     },
     {
       label: { zh: '工作年限', en: 'Experience' },
-      value: { zh: '6 年', en: '6 years' },
+      value: { zh: '7 年', en: '7 years' },
     },
     {
       label: { zh: '语言', en: 'Languages' },

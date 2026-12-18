@@ -4,136 +4,62 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#faf4ea" />
+    <meta name="theme-color" content="#f4efe3" />
     <title>404 · 页面走丢了 | Page not found</title>
     <!-- GitHub Pages 会直接返回这个静态文件，因此不依赖构建产物中的脚本与样式 -->
     <style>
-      * {
-        box-sizing: border-box;
-      }
-      html,
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
       body {
-        margin: 0;
-        min-height: 100%;
-      }
-      body {
-        display: flex;
-        min-height: 100vh;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem 1.25rem;
-        background-color: #faf4ea;
-        background-image:
-          radial-gradient(
-            60rem 36rem at 88% -10%,
-            rgba(226, 163, 128, 0.2),
-            transparent 62%
-          ),
-          radial-gradient(
-            46rem 34rem at -10% 20%,
-            rgba(236, 214, 183, 0.5),
-            transparent 60%
-          );
-        color: #2c211b;
-        font-family:
-          'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-          system-ui, sans-serif;
+        display: flex; min-height: 100vh; align-items: center; justify-content: center;
+        padding: 2rem 1.25rem; color: #111;
+        background-color: #f4efe3;
+        background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1.3px);
+        background-size: 22px 22px;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
         text-align: center;
       }
-      main {
-        max-width: 30rem;
+      .card {
+        position: relative; max-width: 34rem; width: 100%; padding: 2.2rem 1.8rem 2.4rem;
+        background: #fffdf6; border: 3px solid #111; box-shadow: 9px 9px 0 #111;
+      }
+      .sticker {
+        position: absolute; right: 1.1rem; top: -1.2rem; padding: 0.3rem 0.8rem;
+        background: #ff8a5b; border: 2px solid #111; box-shadow: 3px 3px 0 #111;
+        font-family: "Comic Sans MS", cursive; font-size: 1.1rem; transform: rotate(5deg);
       }
       .code {
-        margin: 0;
-        color: #eab595;
-        font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
-        font-size: clamp(4.5rem, 16vw, 6.5rem);
-        font-weight: 600;
-        line-height: 1;
-        letter-spacing: 0.04em;
+        margin: 0; font-family: "Arial Black", "Noto Sans SC", sans-serif;
+        font-size: clamp(4.5rem, 16vw, 7rem); font-weight: 900; line-height: 0.9;
+        letter-spacing: -0.04em;
       }
-      h1 {
-        margin: 1.4rem 0 0;
-        color: #221812;
-        font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
-        font-size: clamp(1.6rem, 5vw, 2rem);
-        font-weight: 600;
-      }
-      h1 span {
-        margin-left: 0.6rem;
-        color: #9a4427;
-        font-size: 0.55em;
-        font-weight: 500;
-        letter-spacing: 0.02em;
-      }
-      p {
-        margin: 0.9rem 0 0;
-        color: #6b584a;
-        font-size: 0.95rem;
-        line-height: 1.8;
-      }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.75rem;
-        margin-top: 2rem;
-      }
+      h1 { margin: 1rem 0 0; font-size: clamp(1.5rem, 5vw, 1.9rem); font-weight: 900; }
+      p { margin: 0.8rem auto 0; max-width: 26rem; color: #4a463d; font-size: 0.95rem; line-height: 1.8; }
+      p[lang="en"] { margin-top: 0.4rem; font-size: 0.88rem; }
+      .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.8rem; }
       a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.75rem 1.5rem;
-        border-radius: 999px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        text-decoration: none;
-        transition:
-          transform 0.2s ease,
-          background-color 0.2s ease,
-          border-color 0.2s ease;
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 0.7rem 1.25rem; border: 2px solid #111; border-radius: 2px;
+        font-size: 0.9rem; font-weight: 800; text-decoration: none; color: #111;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
       }
-      a:hover {
-        transform: translateY(-2px);
-      }
-      a:focus-visible {
-        outline: 2px solid #9a4427;
-        outline-offset: 2px;
-      }
-      .primary {
-        background: #9a4427;
-        color: #fffdf9;
-      }
-      .primary:hover {
-        background: #7d361e;
-      }
-      .secondary {
-        border: 1px solid rgba(44, 33, 27, 0.18);
-        background: rgba(255, 253, 249, 0.75);
-        color: #3d2e25;
-      }
-      .secondary:hover {
-        border-color: rgba(204, 106, 69, 0.5);
-        color: #9a4427;
-      }
+      a:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #111; }
+      a:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+      .primary { background: #111; color: #f4efe3; box-shadow: 4px 4px 0 #d7ff3c; }
+      .secondary { background: #fffdf6; box-shadow: 3px 3px 0 #111; }
       @media (prefers-reduced-motion: reduce) {
-        a {
-          transition: none;
-        }
-        a:hover {
-          transform: none;
-        }
+        a { transition: none; }
+        a:hover { transform: none; }
       }
     </style>
   </head>
   <body>
-    <main>
+    <main class="card">
+      <span class="sticker" aria-hidden="true">Lost!</span>
       <p class="code" aria-hidden="true">404</p>
-      <h1>页面走丢了<span lang="en">Page not found</span></h1>
+      <h1>页面走丢了</h1>
       <p lang="zh-CN">你访问的页面不存在，或者已经被移动。</p>
-      <p lang="en">
-        The page you're looking for doesn't exist or has been moved.
-      </p>
+      <p lang="en">The page you're looking for doesn't exist or has been moved.</p>
       <div class="actions">
         <a class="primary" href="/zkjianli/">返回首页</a>
         <a class="secondary" href="/zkjianli/en/" lang="en">Back to home</a>

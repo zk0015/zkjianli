@@ -1,9 +1,7 @@
 import { Code2, Languages, PenTool, Wrench } from 'lucide-react'
-import { skillGroups } from '../data/resume'
 import type { Locale, SkillGroup } from '../data/resume'
+import { skillGroups } from '../data/resume'
 import { ui } from '../data/ui'
-import { Reveal } from './reveal'
-import { SectionHeading } from './section-heading'
 
 const skillIcons: Record<SkillGroup['icon'], typeof Code2> = {
   code: Code2,
@@ -12,57 +10,82 @@ const skillIcons: Record<SkillGroup['icon'], typeof Code2> = {
   languages: Languages,
 }
 
+function pad2(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+function styledTitle(text: string, needle: string) {
+  const index = text.indexOf(needle)
+  if (index < 0) return text
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="mark-hl">{needle}</span>
+      {text.slice(index + needle.length)}
+    </>
+  )
+}
+
 function SkillsSection({ lang }: { lang: Locale }) {
   const copy = ui[lang]
   const section = copy.sections.skills
+  const labels = copy.skills
+  const eyebrow = lang === 'zh' ? `${section.eyebrow} / SKILLS & TOOLS` : 'SKILLS & TOOLS'
+  const needle = lang === 'zh' ? '技能' : 'Skills'
+  const unit = lang === 'zh' ? labels.itemsUnit : labels.itemsUnitEn
 
   return (
-    <section
-      id="skills"
-      className="border-y border-ivory-300/70 bg-ivory-50/60 pt-10 pb-20 sm:pt-12 sm:pb-24"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <SectionHeading
-            index={section.index}
-            eyebrow={section.eyebrow}
-            title={section.title}
-            description={section.description}
-          />
-        </Reveal>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {skillGroups.map((group, index) => {
-            const Icon = skillIcons[group.icon]
-            return (
-              <Reveal
-                key={group.title.en}
-                delay={index * 70}
-                className="h-full"
-              >
-                <article className="printCard flex h-full flex-col rounded-3xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_20px_50px_-42px_rgba(68,40,22,0.5)]">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-clay-100 text-clay-700">
-                      <Icon aria-hidden="true" className="h-4.5 w-4.5" />
-                    </span>
-                    <h3 className="font-serif text-lg font-semibold text-espresso-950">
-                      {group.title[lang]}
-                    </h3>
-                  </div>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {group.items.map((item) => (
-                      <li key={item.en} className="chip">
-                        {item[lang]}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            )
-          })}
+    <>
+      <div className="panel-head">
+        <div className="panel-head-main">
+          <div className="panel-eyebrow">
+            <span className="eyebrow-tag">{eyebrow}</span>
+            <span className="eyebrow-line" aria-hidden="true" />
+            <span className="eyebrow-star" aria-hidden="true">
+              ✦
+            </span>
+          </div>
+          <h2 className="panel-title">{styledTitle(section.title, needle)}</h2>
+          <p className="panel-desc">{section.description}</p>
+        </div>
+        <div className="panel-sticker sticker-lilac" aria-hidden="true">
+          <span className="hand">{labels.stickerLine1}</span>
+          <span>{labels.stickerLine2}</span>
         </div>
       </div>
-    </section>
+
+      <div className="skills-grid">
+        {skillGroups.map((group, index) => {
+          const Icon = skillIcons[group.icon]
+          return (
+            <article
+              key={group.title.en}
+              className="skill-card"
+              data-num={pad2(index + 1)}
+            >
+              <div className="skill-card-head">
+                <span className="skill-icon" aria-hidden="true">
+                  <Icon className="icon" />
+                </span>
+                <div className="skill-title-wrap">
+                  <h3 className="skill-title">{group.title[lang]}</h3>
+                  <span className="skill-meta">
+                    {pad2(index + 1)} / {pad2(group.items.length)} {unit}
+                  </span>
+                </div>
+              </div>
+              <div className="skill-chips">
+                {group.items.map((item) => (
+                  <span key={item.en} className="sticker-chip">
+                    {item[lang]}
+                  </span>
+                ))}
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </>
   )
 }
 

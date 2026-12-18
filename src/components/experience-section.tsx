@@ -1,141 +1,125 @@
-import { BriefcaseBusiness, GraduationCap } from 'lucide-react'
-import { education, experiences } from '../data/resume'
+import type { CSSProperties } from 'react'
+import { GraduationCap, MapPin } from 'lucide-react'
 import type { Locale } from '../data/resume'
+import { education, experiences } from '../data/resume'
 import { ui } from '../data/ui'
-import { Reveal } from './reveal'
-import { SectionHeading } from './section-heading'
+
+const accentColors = ['var(--lime)', 'var(--sky)', 'var(--orange)'] as const
+
+function pad2(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+function styledTitle(text: string, needle: string) {
+  const index = text.indexOf(needle)
+  if (index < 0) return text
+  return (
+    <>
+      {text.slice(0, index)}
+      <span className="mark-hl">{needle}</span>
+      {text.slice(index + needle.length)}
+    </>
+  )
+}
 
 function ExperienceSection({ lang }: { lang: Locale }) {
   const copy = ui[lang]
   const section = copy.sections.experience
   const labels = copy.experience
+  const eyebrow =
+    lang === 'zh' ? `${section.eyebrow} / EXPERIENCE` : 'EXPERIENCE'
+  const needle = lang === 'zh' ? '教育' : 'Education'
 
   return (
-    <section
-      id="experience"
-      className="border-y border-ivory-300/70 bg-ivory-50/60 pt-10 pb-20 sm:pt-12 sm:pb-24"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <SectionHeading
-            index={section.index}
-            eyebrow={section.eyebrow}
-            title={section.title}
-            description={section.description}
-          />
-        </Reveal>
-
-        <h3 className="mt-12 flex items-center gap-3 font-serif text-xl font-semibold text-espresso-950">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-clay-100 text-clay-700">
-            <BriefcaseBusiness aria-hidden="true" className="h-4 w-4" />
-          </span>
-          {labels.workTitle}
-        </h3>
-
-        <ol className="mt-7 space-y-6">
-          {experiences.map((job, index) => (
-            <li
-              key={job.company.en}
-              className="grid grid-cols-[auto_1fr] gap-4 sm:gap-6"
-            >
-              <div className="flex flex-col items-center pt-7">
-                <span
-                  aria-hidden="true"
-                  className="h-3 w-3 rounded-full border-2 border-clay-600 bg-ivory-50 ring-4 ring-clay-100"
-                />
-                {index < experiences.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="mt-2 w-px flex-1 bg-ivory-300"
-                  />
-                ) : null}
-              </div>
-
-              <Reveal delay={index * 70} className="pb-1">
-                <article className="printCard rounded-3xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_20px_50px_-40px_rgba(68,40,22,0.5)] sm:p-7">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <h4 className="font-serif text-xl font-semibold text-espresso-950">
-                      {job.role[lang]}
-                    </h4>
-                    <span className="text-sm font-medium text-clay-700">
-                      {job.period[lang]}
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-sm text-espresso-600">
-                    {job.company[lang]}
-                    <span aria-hidden="true" className="mx-2 text-ivory-300">
-                      /
-                    </span>
-                    {job.location[lang]}
-                  </p>
-                  <p className="mt-4 text-[0.95rem] leading-7 text-espresso-600">
-                    {job.summary[lang]}
-                  </p>
-                  <ul className="mt-4 space-y-2.5">
-                    {job.highlights.map((highlight) => (
-                      <li
-                        key={highlight.en}
-                        className="flex gap-3 text-[0.95rem] leading-7 text-espresso-700"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-clay-500"
-                        />
-                        <span>{highlight[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {job.tags.map((tag) => (
-                      <li key={tag.en} className="chip">
-                        {tag[lang]}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-
-        <h3 className="mt-14 flex items-center gap-3 font-serif text-xl font-semibold text-espresso-950">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-clay-100 text-clay-700">
-            <GraduationCap aria-hidden="true" className="h-4 w-4" />
-          </span>
-          {labels.educationTitle}
-        </h3>
-
-        <div className="mt-7 grid gap-5">
-          {education.map((item, index) => (
-            <Reveal key={item.school.en} delay={index * 70}>
-              <article className="printCard flex flex-col gap-4 rounded-3xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_20px_50px_-40px_rgba(68,40,22,0.5)] sm:flex-row sm:items-start sm:gap-5 sm:p-7">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ivory-200 text-clay-700">
-                  <GraduationCap aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <h4 className="font-serif text-lg font-semibold text-espresso-950">
-                      {item.school[lang]}
-                    </h4>
-                    <span className="text-sm font-medium text-clay-700">
-                      {item.period[lang]}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm font-medium text-espresso-700">
-                    {item.degree[lang]}
-                  </p>
-                  {item.detail[lang] ? (
-                    <p className="mt-3 text-[0.95rem] leading-7 text-espresso-600">
-                      {item.detail[lang]}
-                    </p>
-                  ) : null}
-                </div>
-              </article>
-            </Reveal>
-          ))}
+    <>
+      <div className="panel-head">
+        <div className="panel-head-main">
+          <div className="panel-eyebrow">
+            <span className="eyebrow-tag">{eyebrow}</span>
+            <span className="eyebrow-line" aria-hidden="true" />
+            <span className="eyebrow-star" aria-hidden="true">
+              ✦
+            </span>
+          </div>
+          <h2 className="panel-title">{styledTitle(section.title, needle)}</h2>
+          <p className="panel-desc">{section.description}</p>
+        </div>
+        <div className="panel-sticker sticker-orange" aria-hidden="true">
+          <span className="hand">{labels.stickerLine1}</span>
+          <span>{labels.stickerLine2}</span>
         </div>
       </div>
-    </section>
+
+      <div className="exp-stack">
+        {experiences.map((job, index) => (
+          <article
+            key={job.company.en}
+            className="exp-card"
+            style={
+              {
+                '--accent': accentColors[index % accentColors.length],
+              } as CSSProperties
+            }
+          >
+            <div className="exp-side">
+              <span className="exp-no" aria-hidden="true">
+                {pad2(index + 1)}
+              </span>
+              <span className="exp-period">{job.period[lang]}</span>
+              <span className="exp-loc">
+                <MapPin className="icon" />
+                {job.location[lang]}
+              </span>
+              <span className="exp-side-star" aria-hidden="true">
+                ✦
+              </span>
+            </div>
+            <div className="exp-main">
+              <div className="exp-role-row">
+                <span className="exp-role-tag">{job.role[lang]}</span>
+              </div>
+              <h3 className="exp-company">{job.company[lang]}</h3>
+              <p className="exp-summary">{job.summary[lang]}</p>
+              <ul className="exp-points">
+                {job.highlights.map((highlight) => (
+                  <li key={highlight.en}>{highlight[lang]}</li>
+                ))}
+              </ul>
+              <div className="chip-row">
+                {job.tags.map((tag) => (
+                  <span key={tag.en} className="sticker-chip">
+                    {tag[lang]}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="edu-wrap">
+        {education.map((item) => (
+          <div key={item.school.en} className="edu-card">
+            <span className="edu-icon" aria-hidden="true">
+              <GraduationCap className="icon" />
+            </span>
+            <div className="edu-main">
+              <div className="edu-kicker">
+                {lang === 'zh'
+                  ? labels.educationKickerZh
+                  : labels.educationKickerEn}
+              </div>
+              <div className="edu-school">{item.school[lang]}</div>
+              <div className="edu-meta">
+                {item.degree[lang]}
+                {item.detail[lang] ? ` · ${item.detail[lang]}` : ''}
+              </div>
+            </div>
+            <span className="edu-period">{item.period[lang]}</span>
+          </div>
+        ))}
+      </div>
+    </>
   )
 }
 

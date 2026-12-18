@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Printer } from 'lucide-react'
 import type { Locale } from '../data/resume'
 import { profile } from '../data/resume'
 import { ui } from '../data/ui'
@@ -12,11 +12,22 @@ interface SiteHeaderProps {
   activeTab: ResumeTab
   onSelectTab: (tab: ResumeTab) => void
   onHome: () => void
+  onPrint: () => void
 }
 
-function SiteHeader({ lang, activeTab, onSelectTab, onHome }: SiteHeaderProps) {
+function pad2(value: number) {
+  return String(value).padStart(2, '0')
+}
+
+function SiteHeader({
+  lang,
+  activeTab,
+  onSelectTab,
+  onHome,
+  onPrint,
+}: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
-  const labels = ui[lang].nav
+  const copy = ui[lang]
 
   useEffect(() => {
     if (!menuOpen) return
@@ -27,111 +38,124 @@ function SiteHeader({ lang, activeTab, onSelectTab, onHome }: SiteHeaderProps) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [menuOpen])
 
-  const closeMenu = () => setMenuOpen(false)
+  function handleSelect(tab: ResumeTab) {
+    setMenuOpen(false)
+    onSelectTab(tab)
+  }
+
+  function handleHome() {
+    setMenuOpen(false)
+    onHome()
+  }
 
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-ivory-300/70 bg-ivory-50/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault()
-            closeMenu()
-            onHome()
-          }}
-          className="group flex items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-600"
+    <header className="site-header no-print" id="siteHeader">
+      <div className="header-inner">
+        <button
+          type="button"
+          className="logo"
+          onClick={handleHome}
+          aria-label={`${profile.name[lang]} · ${copy.brand.tagline}`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-espresso-900 font-serif text-sm font-semibold tracking-wide text-ivory-50 transition-colors duration-300 group-hover:bg-clay-700">
+          <span className="logo-mark" aria-hidden="true">
             {profile.initials}
           </span>
-          <span className="font-serif text-lg font-semibold tracking-wide text-espresso-950">
-            {profile.name[lang]}
+          <span className="logo-divider" aria-hidden="true" />
+          <span className="logo-text">
+            <span className="logo-name">{profile.name[lang]}</span>
+            <span className="logo-sub">{copy.brand.tagline}</span>
           </span>
-        </a>
+        </button>
 
-        <nav aria-label={labels.primary} className="hidden md:block">
-          <ul className="flex items-center gap-7">
-            {resumeTabs.map((tab) => {
-              const isActive = tab === activeTab
-              return (
-                <li key={tab}>
-                  <a
-                    href={`#${tab}`}
-                    aria-current={isActive ? 'location' : undefined}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      onSelectTab(tab)
-                    }}
-                    className={`relative text-sm font-medium transition-colors duration-200 after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-clay-600 after:transition-all after:duration-300 ${
-                      isActive
-                        ? 'text-clay-700 after:w-full'
-                        : 'text-espresso-600 after:w-0 hover:text-espresso-950 hover:after:w-full'
-                    }`}
-                  >
-                    {labels[tab]}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+        <nav className="main-nav" aria-label={copy.nav.primary}>
+          {resumeTabs.map((tab, index) => {
+            const isActive = tab === activeTab
+            return (
+              <button
+                key={tab}
+                type="button"
+                className={`nav-item${isActive ? ' active' : ''}`}
+                onClick={() => handleSelect(tab)}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <span className="nav-index" aria-hidden="true">
+                  {pad2(index)}
+                </span>
+                {copy.nav[tab]}
+              </button>
+            )
+          })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="header-actions">
           <LanguageSwitch lang={lang} activeTab={activeTab} />
           <button
             type="button"
+            className="btn btn-lime btn-sm header-cta"
+            onClick={() => handleSelect('contact')}
+          >
+            {copy.brand.cta}
+            <ArrowUpRight className="icon icon-arrow-up" />
+          </button>
+          <button
+            type="button"
+            className="menu-btn"
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobileNav"
-            aria-label={menuOpen ? labels.closeMenu : labels.openMenu}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ivory-300 bg-ivory-50/80 text-espresso-800 transition-colors hover:border-clay-500/50 hover:text-clay-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay-600 md:hidden"
+            aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu}
           >
-            {menuOpen ? (
-              <X aria-hidden="true" className="h-4.5 w-4.5" />
-            ) : (
-              <Menu aria-hidden="true" className="h-4.5 w-4.5" />
-            )}
+            <span className="menu-lines" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
           </button>
         </div>
       </div>
 
       <nav
         id="mobileNav"
-        aria-label={labels.primary}
-        aria-hidden={!menuOpen}
-        inert={!menuOpen}
-        className={`grid overflow-hidden bg-ivory-50 motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 motion-safe:ease-out md:hidden ${
-          menuOpen
-            ? 'grid-rows-[1fr] border-t border-ivory-300/70 opacity-100'
-            : 'grid-rows-[0fr] border-t-0 opacity-0'
-        }`}
+        className={`mobile-nav${menuOpen ? ' open' : ''}`}
+        aria-label={copy.nav.primary}
       >
-        <div className="min-h-0 overflow-hidden">
-          <ul className="mx-auto grid max-w-6xl gap-1 px-5 py-4 sm:px-8">
-            {resumeTabs.map((tab) => {
-              const isActive = tab === activeTab
-              return (
-                <li key={tab}>
-                  <a
-                    href={`#${tab}`}
-                    aria-current={isActive ? 'location' : undefined}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      closeMenu()
-                      onSelectTab(tab)
-                    }}
-                    className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-ivory-200 text-espresso-950'
-                        : 'text-espresso-700 hover:bg-ivory-200 hover:text-espresso-950'
-                    }`}
-                  >
-                    {labels[tab]}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+        {resumeTabs.map((tab, index) => {
+          const isActive = tab === activeTab
+          return (
+            <button
+              key={tab}
+              type="button"
+              className={`nav-item${isActive ? ' active' : ''}`}
+              onClick={() => handleSelect(tab)}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <span className="nav-index" aria-hidden="true">
+                {pad2(index)}
+              </span>
+              {copy.nav[tab]}
+            </button>
+          )
+        })}
+        <div className="mobile-nav-foot">
+          <button
+            type="button"
+            className="btn btn-lime btn-sm"
+            onClick={() => handleSelect('contact')}
+          >
+            {copy.brand.cta}
+            <ArrowUpRight className="icon icon-arrow-up" />
+          </button>
+          <button
+            type="button"
+            className="btn btn-paper btn-sm"
+            onClick={() => {
+              setMenuOpen(false)
+              onPrint()
+            }}
+          >
+            <Printer className="icon" />
+            {copy.hero.savePdf}
+          </button>
         </div>
       </nav>
     </header>
