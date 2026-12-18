@@ -95,81 +95,93 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    company: { zh: '星野科技（示例）', en: 'Xingye Tech (Sample)' },
-    role: { zh: '高级前端工程师', en: 'Senior Frontend Engineer' },
-    period: { zh: '2023.03 — 至今', en: 'Mar 2023 — Present' },
-    location: { zh: '杭州', en: 'Hangzhou' },
+    company: {
+      zh: '源之宇宙（福建）科技集团有限公司',
+      en: 'Yuanzhi Yuzhou (Fujian) Technology Group Co., Ltd.',
+    },
+    role: { zh: '商务', en: 'Business Development' },
+    period: { zh: '2024.06 — 2026.03', en: 'Jun 2024 — Mar 2026' },
+    location: { zh: '福建', en: 'Fujian' },
     summary: {
-      zh: '负责企业级数据产品的前端架构与交付，带领 4 人小组推进组件库与性能治理。',
-      en: 'Lead frontend architecture and delivery for enterprise data products, guiding a team of four on the design system and performance program.',
+      zh: '负责客户开发与维护，依托公司提供的客源并主动拓展社交平台渠道，了解客户需求并跟进合作全流程。',
+      en: 'Responsible for client acquisition and relationship management, developing leads from company-provided sources and social platforms, understanding client needs, and following through on cooperation.',
     },
     highlights: [
       {
-        zh: '从零搭建基于 React + TypeScript 的组件库，覆盖 40+ 业务组件，新页面开发效率提升约 40%。',
-        en: 'Built a React + TypeScript component library from scratch with 40+ components, speeding up new page delivery by roughly 40%.',
+        zh: '依托公司提供的客源，并通过各大社交平台主动寻找潜在客户，持续拓展客户资源。',
+        en: 'Developed clients from company-provided leads and proactively sourced new prospects across major social platforms.',
       },
       {
-        zh: '主导核心看板性能优化，首屏加载时间从 3.8s 降至 1.4s，LCP 达到 1.8s。',
-        en: 'Led performance work on the core dashboard, cutting initial load from 3.8s to 1.4s and bringing LCP down to 1.8s.',
+        zh: '维护客户关系，深入了解客户需求，及时响应并处理客户问题。',
+        en: 'Maintained client relationships, gained a clear understanding of client needs, and responded to and resolved client issues in a timely manner.',
       },
       {
-        zh: '建立前端规范、代码评审与自动化发布流程，线上缺陷率下降 35%。',
-        en: 'Established frontend standards, code reviews, and automated releases, reducing production defects by 35%.',
+        zh: '跟进客户合作全流程，协调处理合作中的问题，推动合作顺利达成。',
+        en: 'Followed the full cooperation process with clients, coordinated solutions to issues along the way, and helped bring partnerships to completion.',
       },
     ],
-    tags: localized('React', 'TypeScript', 'Monorepo', {
-      zh: '性能优化',
-      en: 'Performance',
-    }),
+    tags: localized(
+      { zh: '客户开发', en: 'Client Acquisition' },
+      { zh: '客户维护', en: 'Client Relationship Management' },
+      { zh: '社交平台获客', en: 'Social Media Prospecting' },
+      { zh: '需求沟通', en: 'Needs Communication' },
+      { zh: '合作跟进', en: 'Partnership Follow-up' },
+    ),
   },
   {
-    company: { zh: '云杉互动（示例）', en: 'Yunshan Interactive (Sample)' },
-    role: { zh: '前端工程师', en: 'Frontend Engineer' },
-    period: { zh: '2020.07 — 2023.02', en: 'Jul 2020 — Feb 2023' },
-    location: { zh: '杭州', en: 'Hangzhou' },
+    company: { zh: '泉州达利彩印有限公司', en: 'Quanzhou Dali Color Printing Co., Ltd.' },
+    role: { zh: '品控员', en: 'Quality Control Inspector' },
+    period: { zh: '2020.07 — 2024.03', en: 'Jul 2020 — Mar 2024' },
+    location: { zh: '泉州', en: 'Quanzhou' },
     summary: {
-      zh: '负责客户服务工作台与内容管理平台的前端开发，深度参与需求评审、技术方案设计与上线保障。',
-      en: 'Built the customer-support workspace and content management platform, taking part in requirement reviews, technical design, and release readiness.',
+      zh: '负责产品质量管理与日常巡检，及时发现并处理质量异常，保障产品品质稳定。',
+      en: 'Responsible for quality management and daily inspections, identifying and handling quality issues in a timely manner to keep product quality consistent.',
     },
     highlights: [
       {
-        zh: '重构工单处理流程的交互与状态管理，单次处理平均耗时减少 25%。',
-        en: 'Reworked the interaction and state management of the ticket workflow, cutting average handling time by 25%.',
+        zh: '按质量标准开展日常巡检，监控生产过程中的产品品质。',
+        en: 'Carried out daily inspections against quality standards and monitored product quality throughout production.',
       },
       {
-        zh: '推动项目从 JavaScript 迁移到 TypeScript，并补齐核心模块单元测试。',
-        en: 'Led the migration from JavaScript to TypeScript and added unit tests for core modules.',
+        zh: '及时发现并上报质量异常，跟进异常处理与整改闭环。',
+        en: 'Identified and reported quality anomalies promptly, following up on handling and corrective actions until closure.',
       },
       {
-        zh: '与设计团队共同梳理设计令牌，减少样式实现与设计稿之间的偏差。',
-        en: 'Worked with designers to define design tokens, closing the gap between mockups and implementation.',
+        zh: '参与日常质量管理工作，确保产品符合质量要求。',
+        en: 'Took part in day-to-day quality management to ensure products met quality requirements.',
       },
     ],
-    tags: localized('React', 'TypeScript', 'Redux Toolkit', 'Ant Design'),
+    tags: localized(
+      { zh: '质量管理', en: 'Quality Management' },
+      { zh: '日常巡检', en: 'Daily Inspection' },
+      { zh: '异常处理', en: 'Issue Handling' },
+      { zh: '品质控制', en: 'Quality Control' },
+    ),
   },
   {
-    company: { zh: '青柠网络（示例）', en: 'Qingning Network (Sample)' },
-    role: { zh: '初级前端工程师', en: 'Junior Frontend Engineer' },
-    period: { zh: '2018.07 — 2020.06', en: 'Jul 2018 — Jun 2020' },
-    location: { zh: '南京', en: 'Nanjing' },
+    company: { zh: '福建晶安光电有限公司', en: 'Fujian Jingan Optoelectronics Co., Ltd.' },
+    role: { zh: '设备维修保养工程师', en: 'Equipment Maintenance Engineer' },
+    period: { zh: '2019.07 — 2020.02', en: 'Jul 2019 — Feb 2020' },
+    location: { zh: '福建', en: 'Fujian' },
     summary: {
-      zh: '参与多个营销活动页与后台管理系统的开发，打下扎实的 HTML、CSS 与 JavaScript 基础。',
-      en: 'Contributed to campaign landing pages and admin systems, building solid foundations in HTML, CSS, and JavaScript.',
+      zh: '负责设备的维修与保养，保障设备正常运行。',
+      en: 'Responsible for equipment repair and maintenance to keep equipment running properly.',
     },
     highlights: [
       {
-        zh: '独立完成 20+ 营销活动页，沉淀可复用的页面模板，交付周期缩短一半。',
-        en: 'Delivered 20+ campaign pages independently and created reusable templates that halved turnaround time.',
+        zh: '负责设备的日常维修与故障处理，保障设备正常运行。',
+        en: 'Handled routine equipment repair and troubleshooting to keep equipment running properly.',
       },
       {
-        zh: '负责移动端适配与兼容性修复，页面在主流机型上的可用性显著提升。',
-        en: 'Owned responsive adaptation and compatibility fixes, improving reliability across mainstream mobile devices.',
+        zh: '执行设备定期保养工作，降低设备故障风险。',
+        en: 'Performed scheduled equipment maintenance to reduce the risk of breakdowns.',
       },
     ],
-    tags: localized('JavaScript', 'HTML / CSS', 'jQuery', {
-      zh: '小程序',
-      en: 'Mini Programs',
-    }),
+    tags: localized(
+      { zh: '设备维修', en: 'Equipment Repair' },
+      { zh: '设备保养', en: 'Equipment Maintenance' },
+      { zh: '故障处理', en: 'Troubleshooting' },
+    ),
   },
 ]
 
